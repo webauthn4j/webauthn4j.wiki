@@ -1,4 +1,4 @@
 * [[Home]]
-  * Design Doc
+  * Design Docs
     * [[WebAuthn4J Reactive]]
 
