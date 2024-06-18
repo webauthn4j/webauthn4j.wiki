@@ -63,7 +63,7 @@ public interface TrustAnchorRepository {
 ```
 
 ### Reactive version proposal
-To support reactive programming, add reactive version equivalents. Mutiny Uni or Vert.x Future will be used for response wrapper type:
+To support reactive programming, add reactive version equivalents. CompletionStage, Mutiny Uni or Vert.x Future will be used for response wrapper type:
 
 ```
 public class WebAuthnReactiveManager {
