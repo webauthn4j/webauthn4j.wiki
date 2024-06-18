@@ -35,3 +35,51 @@ The verification of deserialized messages involves some communication with exter
 - Retrieving the CRL of the X509 certificate during attestation verification.
 - Extension Processing
   - extension that needs external access may be added in the future
+
+## API signature proposal
+
+### Current non-reactive WebAuthn4J
+
+##### entry point
+```
+public class WebAuthnManager {
+   public @NotNull RegistrationData parse(@NotNull RegistrationRequest registrationRequest) throws DataConversionException 
+   public @NotNull RegistrationData validate(@NotNull RegistrationRequest registrationRequest, @NotNull RegistrationParameters registrationParameters) throws DataConversionException, ValidationException 
+   public @NotNull RegistrationData validate(@NotNull RegistrationData registrationData, @NotNull RegistrationParameters registrationParameters) throws ValidationException 
+   public @NotNull AuthenticationData parse(@NotNull AuthenticationRequest authenticationRequest) throws DataConversionException 
+
+
+   public @NotNull AuthenticationData validate(@NotNull AuthenticationRequest authenticationRequest, @NotNull AuthenticationParameters authenticationParameters) throws DataConversionException, ValidationException
+   public @NotNull AuthenticationData validate(@NotNull AuthenticationData authenticationData, @NotNull AuthenticationParameters authenticationParameters) throws ValidationException
+}
+```
+
+##### Repository for TrustAnchors retreival
+```
+public interface TrustAnchorRepository {
+   Set<TrustAnchor> find(AAGUID aaguid);
+   Set<TrustAnchor> find(byte[] attestationCertificateKeyIdentifier);
+}
+```
+
+### Reactive version proposal
+To support reactive programming, add reactive version equivalents. Mutiny Uni or Vert.x Future will be used for response wrapper type:
+
+```
+public class WebAuthnReactiveManager {
+   public @NotNull Uni<RegistrationData> parse(@NotNull RegistrationRequest registrationRequest) 
+   public @NotNull Uni<RegistrationData> validate(@NotNull RegistrationRequest registrationRequest, @NotNull RegistrationParameters registrationParameters)
+   public @NotNull Uni<RegistrationData> validate(@NotNull RegistrationData registrationData, @NotNull RegistrationParameters registrationParameters)
+   public @NotNull Uni<AuthenticationData> parse(@NotNull AuthenticationRequest authenticationRequest)
+   public @NotNull Uni<AuthenticationData> validate(@NotNull AuthenticationRequest authenticationRequest, @NotNull AuthenticationParameters authenticationParameters) 
+   public @NotNull Uni<AuthenticationData> validate(@NotNull AuthenticationData authenticationData, @NotNull AuthenticationParameters authenticationParameters)
+}
+```
+
+```
+public interface TrustAnchorReactiveRepository {
+   Uni<Set<TrustAnchor>> find(AAGUID aaguid);
+   Uni<Set<TrustAnchor>> find(byte[] attestationCertificateKeyIdentifier);
+}
+```
+
