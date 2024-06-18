@@ -67,19 +67,19 @@ To support reactive programming, add reactive version equivalents. Mutiny Uni or
 
 ```
 public class WebAuthnReactiveManager {
-   public @NotNull Uni<RegistrationData> parse(@NotNull RegistrationRequest registrationRequest) 
-   public @NotNull Uni<RegistrationData> validate(@NotNull RegistrationRequest registrationRequest, @NotNull RegistrationParameters registrationParameters)
-   public @NotNull Uni<RegistrationData> validate(@NotNull RegistrationData registrationData, @NotNull RegistrationParameters registrationParameters)
-   public @NotNull Uni<AuthenticationData> parse(@NotNull AuthenticationRequest authenticationRequest)
-   public @NotNull Uni<AuthenticationData> validate(@NotNull AuthenticationRequest authenticationRequest, @NotNull AuthenticationParameters authenticationParameters) 
-   public @NotNull Uni<AuthenticationData> validate(@NotNull AuthenticationData authenticationData, @NotNull AuthenticationParameters authenticationParameters)
+   public @NotNull CompletionStage<RegistrationData> parse(@NotNull RegistrationRequest registrationRequest) 
+   public @NotNull CompletionStage<RegistrationData> validate(@NotNull RegistrationRequest registrationRequest, @NotNull RegistrationParameters registrationParameters)
+   public @NotNull CompletionStage<RegistrationData> validate(@NotNull RegistrationData registrationData, @NotNull RegistrationParameters registrationParameters)
+   public @NotNull CompletionStage<AuthenticationData> parse(@NotNull AuthenticationRequest authenticationRequest)
+   public @NotNull CompletionStage<AuthenticationData> validate(@NotNull AuthenticationRequest authenticationRequest, @NotNull AuthenticationParameters authenticationParameters) 
+   public @NotNull CompletionStage<AuthenticationData> validate(@NotNull AuthenticationData authenticationData, @NotNull AuthenticationParameters authenticationParameters)
 }
 ```
 
 ```
 public interface TrustAnchorReactiveRepository {
-   Uni<Set<TrustAnchor>> find(AAGUID aaguid);
-   Uni<Set<TrustAnchor>> find(byte[] attestationCertificateKeyIdentifier);
+   CompletionStage<Set<TrustAnchor>> find(AAGUID aaguid);
+   CompletionStage<Set<TrustAnchor>> find(byte[] attestationCertificateKeyIdentifier);
 }
 ```
 
