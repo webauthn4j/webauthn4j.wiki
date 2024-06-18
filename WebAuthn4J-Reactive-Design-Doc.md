@@ -18,10 +18,10 @@ WebAuthn4J is a library designed to support the implementation of authentication
 It offers two operations:
 - Deserialization of WebAuthn messages issued by the authenticator
   - WebAuthn4J deserialize WebAuthn messages, which consist of a mix of JSON, CBOR, and byte arrays.
-Verification of deserialized WebAuthn messages.
-- It verifies the authenticator's attestation
-- It verifies the authentication result assertion
-- It processes extension
+- Verification of deserialized WebAuthn messages.
+  - It verifies the authenticator's attestation
+  - It verifies the authentication result assertion
+  - It processes extension
 
 ## Which operation should be made reactive?
 
